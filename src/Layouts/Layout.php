@@ -598,6 +598,16 @@ class Layout implements LayoutInterface, JsonSerializable, ArrayAccess, Arrayabl
     }
 
     /**
+     * Layout is not a model, but HasAttributes calls this on Laravel 10+.
+     *
+     * @return bool
+     */
+    public static function preventsAccessingMissingAttributes()
+    {
+        return false;
+    }
+
+    /**
      * Get the casts array.
      *
      * @return array
